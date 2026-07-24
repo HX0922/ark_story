@@ -58,7 +58,7 @@ SPECIAL_SCENE_NAMES = {
         "level_act5fun_01_end": "02.IM-1 水中捞月",
     },
     "act5d1": {
-        "ui_act5d1_cc": "01.危机合约",
+        "ui_act5d1_cc": "02.危机合约介绍",
     },
     "act6fun": {
         "level_act6fun_entry": "01.意外的救援",
@@ -241,8 +241,8 @@ special_dirs = {
 # Content-based name mapping (built from sample comparison)
 SPECIAL_NAME_MAP = {
     "01.level_rogue1_ending_1": "06.集成战略/02.傀影与猩红孤钻/02.舞会终场",
-    "02.ui_rune_overall_cc": "01.危机合约/02.荒芜行动 P1",
-    "03.ui_rune_season_0_1_cc": "01.危机合约/03.荒芜行动 P2",
+    "02.ui_rune_overall_cc": "01.危机合约/01.危机合约",
+    "03.ui_rune_season_0_1_cc": "01.危机合约/03.荒芜行动",
     "02.level_rogue1_ending_2": "06.集成战略/02.傀影与猩红孤钻/03.滑稽喜剧",
     "03.level_rogue1_ending_3": "06.集成战略/02.傀影与猩红孤钻/04.盛大揭幕",
     "04.level_rogue1_ending_4": "06.集成战略/02.傀影与猩红孤钻/05.沉默之章",
