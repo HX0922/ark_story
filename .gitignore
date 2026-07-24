@@ -1,0 +1,12 @@
+# Generated output (tracked — this IS the product)
+# output/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+output/
+sample/
