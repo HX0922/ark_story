@@ -297,7 +297,7 @@ SPECIAL_NAME_MAP = {
     "40.level_rogue6_ending_1": "06.集成战略/06.沉沦者的黑流树海/01.强制重启",
     "41.level_rogue6_ending_2": "06.集成战略/06.沉沦者的黑流树海/02.维度重构",
     "42.level_rogue6_ending_3": "06.集成战略/06.沉沦者的黑流树海/03.纠缠，调和",
-    "67.sandbox_1_1": "07.生息演算/01.沙中之火/水晶遗迹",
+    "67.sandbox_1_1": "07.生息演算/01.沙中之火/01.水晶遗迹",
     "69.sandbox_1_ending_1": "07.生息演算/01.沙中之火/02.结局1",
     "70.sandbox_1_ending_2": "07.生息演算/01.沙中之火/03.结局2",
     "71.sandbox_1_ending_3": "07.生息演算/01.沙中之火/04.结局3",
@@ -593,8 +593,11 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
                 else:
                     file_cov_dir = cov_dir
             else:
-                # Skip unmapped files entirely — all known content is mapped
-                continue
+                # Preserve obt/record files (主线特殊)
+                if subdir == "record":
+                    file_cov_dir = cov_dir / "其他"
+                else:
+                    continue
             file_cov_dir.mkdir(parents=True, exist_ok=True)
             content = fpath.read_text("utf-8", errors="replace")
             dialog = parse_dialog(content)
