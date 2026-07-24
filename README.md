@@ -95,4 +95,3 @@ Upstream DSL → Output format:
 MIT License
 
 本脚本仅提取和格式化上游游戏数据。输出文本版权归 Hypergryph / 鹰角网络所有。
-# test workflow
