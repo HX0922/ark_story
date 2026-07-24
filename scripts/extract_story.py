@@ -570,11 +570,14 @@ def _extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Pat
         "14.level_rogue2_ending_3": "05.集成战略/03.水月与深蓝之树/04.息潮的代价",
         "15.level_rogue2_ending_4": "05.集成战略/03.水月与深蓝之树/05.如星空般深蓝",
         "16.level_rogue2_entry": "05.集成战略/03.水月与深蓝之树/01.序章",
+        "17.level_rogue3_ending_1": "05.集成战略/04.探索者的银凇止境/02.越过群山",
         "18.level_rogue3_ending_2": "05.集成战略/04.探索者的银凇止境/03.直至冬夜降临",
         "19.level_rogue3_ending_3": "05.集成战略/04.探索者的银凇止境/04.自深处的一瞥",
         "20.level_rogue3_ending_4": "05.集成战略/04.探索者的银凇止境/05.终始",
         "21.level_rogue3_entry": "05.集成战略/04.探索者的银凇止境/01.序章",
+        "22.level_rogue4_ending_2": "05.集成战略/05.萨卡兹的无终奇语/03.双王记",
         "23.level_rogue4_ending_1": "05.集成战略/05.萨卡兹的无终奇语/02.憧憬未来",
+        "24.level_rogue4_ending_3": "05.集成战略/05.萨卡兹的无终奇语/04.天使之城",
         "26.level_rogue4_ending_4": "05.集成战略/05.萨卡兹的无终奇语/05.遁入阇那",
         "27.level_rogue4_ending_5": "05.集成战略/05.萨卡兹的无终奇语/06.无瑕之日",
         "28.level_rogue4_entry": "05.集成战略/05.萨卡兹的无终奇语/01.序章",
@@ -584,11 +587,15 @@ def _extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Pat
         "36.level_rogue5_ending_4": "05.集成战略/06.岁的界园志异/05.无中生有",
         "37.level_rogue5_ending_5": "05.集成战略/06.岁的界园志异/06.落子无悔",
         "38.level_rogue5_entry": "05.集成战略/06.岁的界园志异/01.序章",
-        "67.sandbox_1_1": "06.生息演算/02.沙洲遗闻/02.见证往昔",
-        "69.sandbox_1_ending_1": "06.生息演算/02.沙洲遗闻/03.寻宝与援兵",
-        "70.sandbox_1_ending_2": "06.生息演算/02.沙洲遗闻/04.阿尔萨兰的秘密",
-        "71.sandbox_1_ending_3": "06.生息演算/02.沙洲遗闻/05.和平的回归",
-        "72.sandbox_1_entry": "06.生息演算/02.沙洲遗闻/01.初来乍到",
+        "69.sandbox_1_ending_1": "06.生息演算/01.沙中之火/02.结局1",
+        "70.sandbox_1_ending_2": "06.生息演算/01.沙中之火/03.结局2",
+        "71.sandbox_1_ending_3": "06.生息演算/01.沙中之火/04.结局3",
+        "72.sandbox_1_entry": "06.生息演算/01.沙中之火/01.沙中之火",
+        "73.sandbox_2_entry": "06.生息演算/02.沙洲遗闻/01.初来乍到",
+        "74.sandbox_2_ending_1": "06.生息演算/02.沙洲遗闻/02.见证往昔",
+        "75.sandbox_2_ending_2": "06.生息演算/02.沙洲遗闻/03.寻宝与援兵",
+        "76.sandbox_2_ending_3": "06.生息演算/02.沙洲遗闻/04.阿尔萨兰的秘密",
+        "77.sandbox_2_ending_4": "06.生息演算/02.沙洲遗闻/05.和平的回归",
     }
 
     special_count = 0
@@ -1122,24 +1129,6 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-def _crlf(text: str) -> str:
-    """Ensure CRLF line endings."""
-    return text.replace("\r\n", "\n").replace("\n", "\r\n")
-
-
-def _find_story_file(story_dir: Path, story_txt: str) -> Path | None:
-    """Find a story .txt file by its storyTxt path."""
-    for prefix in ["", "obt/", "activities/"]:
-        candidate = story_dir / prefix / f"{story_txt}.txt"
-        if candidate.exists():
-            return candidate
-    return None
-
-
-def _safe_name(name: str) -> str:
-    """Make a filename-safe string."""
-    return name.replace("/", "_").replace("\\", "_").replace(":", "_")
 
 
 # Minimal pinyin initial lookup. Built from sample + common chars.
