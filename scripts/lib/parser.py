@@ -29,6 +29,20 @@ def parse_dialog(content: str) -> list[str]:
                     lines.append(f'"{name_display}": {text}')
                 continue
 
+            # Alternate dialog format: [Dialog(head="char_id", delay=N)]text
+            m_dialog_head = re.match(r'\[Dialog\(head="([^"]*)".*\)\]\s*(.*)', line)
+            if m_dialog_head:
+                current_name = m_dialog_head.group(1)
+                text = m_dialog_head.group(2).strip()
+                if text:
+                    name_display = current_name if current_name else ""
+                    lines.append(f'"{name_display}": {text}')
+                continue
+
+            # Skip [Title] and [Div] markers
+            if line.startswith("[Title]") or line.startswith("[Div]"):
+                continue
+
             # Blocker: only show (灰幕) for meaningful full-screen black fades
             if "block=true" in line:
                 m_fade = re.search(r'fadetime=([\d.]+)', line)
