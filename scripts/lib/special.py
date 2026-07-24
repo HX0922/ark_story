@@ -16,6 +16,7 @@ SPECIAL_ACT_DIRS = {
     "act4fun": ("特殊", "00.四月辑录/04.主播U：全能系美少女"),
     "act5fun": ("特殊", "00.四月辑录/05.好得不能再好了！泰拉投资大师课"),
     "act5d1": ("特殊", "01.危机合约"),
+    "act6fun": ("特殊", "00.四月辑录/06.ARKnoNIGHTS"),
     "act7fun": ("特殊", "00.四月辑录/07.Rhodes Island Epic 黑色博士坠落"),
     "act8d2": ("特殊", "00.四月辑录/01.断罪者的挑战状"),
     "act12d6": ("特殊", "05.集成战略/01.刻俄柏的灰蕈迷境"),
@@ -28,7 +29,7 @@ SPECIAL_ACT_DIRS = {
 SKIP_ACT_DIRS = {
     "bossrush", "guide", "ref", "training", "traininglevel",
     "battleavg", "uiavg", "mark",
-    "act1sandbox", "act6fun",
+    "act1sandbox",
 }
 
 # Scene name mapping for special activities: act_dir -> {filename_stem: scene_name}
@@ -55,6 +56,9 @@ SPECIAL_SCENE_NAMES = {
     "act5fun": {
         "level_act5fun_entry": "01.金牌讲师",
         "level_act5fun_01_end": "02.IM-1 水中捞月",
+    },
+    "act6fun": {
+        "level_act6fun_entry": "01.意外的救援",
     },
     "act7fun": {
         "level_act7fun_entry": "01.摧毁他们，不择手段",
