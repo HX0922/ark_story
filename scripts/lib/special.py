@@ -297,10 +297,11 @@ SPECIAL_NAME_MAP = {
     "40.level_rogue6_ending_1": "06.集成战略/06.沉沦者的黑流树海/01.强制重启",
     "41.level_rogue6_ending_2": "06.集成战略/06.沉沦者的黑流树海/02.维度重构",
     "42.level_rogue6_ending_3": "06.集成战略/06.沉沦者的黑流树海/03.纠缠，调和",
-    "69.sandbox_1_ending_1": "07.生息演算/01.沙中之火/01.结局1",
-    "70.sandbox_1_ending_2": "07.生息演算/01.沙中之火/02.结局2",
-    "71.sandbox_1_ending_3": "07.生息演算/01.沙中之火/03.结局3",
-    "72.sandbox_1_entry": "07.生息演算/01.沙中之火/01.沙中之火",
+    "67.sandbox_1_1": "07.生息演算/01.沙中之火/水晶遗迹",
+    "69.sandbox_1_ending_1": "07.生息演算/01.沙中之火/02.结局1",
+    "70.sandbox_1_ending_2": "07.生息演算/01.沙中之火/03.结局2",
+    "71.sandbox_1_ending_3": "07.生息演算/01.沙中之火/04.结局3",
+    "72.sandbox_1_entry": "07.生息演算/01.沙中之火/00.沙中之火",
     "73.sandbox_2_entry": "07.生息演算/02.沙洲遗闻/01.初来乍到",
     "74.sandbox_2_ending_1": "07.生息演算/02.沙洲遗闻/02.见证往昔",
     "75.sandbox_2_ending_2": "07.生息演算/02.沙洲遗闻/03.寻宝与援兵",
@@ -592,18 +593,8 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
                 else:
                     file_cov_dir = cov_dir
             else:
-                # Unmapped files go into a subdirectory by source type
-                # Classify by filename pattern
-                if "month" in scene_name.lower() or "record" in scene_name.lower():
-                    file_cov_dir = cov_dir / "月度记录"
-                elif "challenge" in scene_name.lower():
-                    file_cov_dir = cov_dir / "挑战"
-                elif "endbook" in scene_name.lower():
-                    file_cov_dir = cov_dir / "编录"
-                elif "dialog" in scene_name.lower() or "tutorial" in scene_name.lower():
-                    file_cov_dir = cov_dir / "其他对话"
-                else:
-                    file_cov_dir = cov_dir / "其他"
+                # Skip unmapped files entirely — all known content is mapped
+                continue
             file_cov_dir.mkdir(parents=True, exist_ok=True)
             content = fpath.read_text("utf-8", errors="replace")
             dialog = parse_dialog(content)
@@ -652,7 +643,8 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
             collect_text = crlf("\r\n".join(collect_lines) + "\r\n")
             (col_dir / f"{safe_name(col_name)}.txt").write_text(collect_text, "utf-8", newline="")
 
-    # Remove empty fallback directories
+    # Remove empty fallback directories (also for sandboxperm)
+    _fallback_names = ["其他", "其他对话", "月度记录", "挑战", "编录"]
     for subdir_name in special_dirs:
         src = obt / subdir_name
         if not src.exists():
@@ -666,7 +658,7 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
         cov_dir = overview_dir / "特殊" / dir_name
         if cov_dir.exists():
             # Remove empty fallback subdirs
-            for fallback in ["其他", "其他对话", "月度记录", "挑战", "编录"]:
+            for fallback in _fallback_names:
                 fb = cov_dir / fallback
                 if fb.exists():
                     try:
