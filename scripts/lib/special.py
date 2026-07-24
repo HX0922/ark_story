@@ -77,9 +77,9 @@ SPECIAL_SCENE_NAMES = {
     },
     "act12d6": {
         "level_act12d6_entry": "00.序章",
-        "level_act12d6_ending_1": "02.迷尘幻梦",
-        "level_act12d6_ending_2": "03.茫然行者",
-        "level_act12d6_ending_3": "04.归于荒野",
+        "level_act12d6_ending_1": "01.迷尘幻梦",
+        "level_act12d6_ending_2": "02.茫然行者",
+        "level_act12d6_ending_3": "03.归于荒野",
     },
     "act17d1": {
         "level_act17d1_entry": "01.多维合作",
@@ -258,9 +258,9 @@ SPECIAL_NAME_MAP = {
     "16.month_chat_rogue_1_6_1": "06.集成战略/01.傀影与猩红孤钻/月度小队/06.直到春天来临_Part I",
     "17.month_chat_rogue_1_6_2": "06.集成战略/01.傀影与猩红孤钻/月度小队/06.直到春天来临_Part II",
     "18.month_chat_rogue_1_6_3": "06.集成战略/01.傀影与猩红孤钻/月度小队/06.直到春天来临_Part III",
-    "19.month_chat_rogue_1_7_1": "06.集成战略/01.傀影与猩红孤钻/月度小队/07. 今日下午茶_Part I",
-    "20.month_chat_rogue_1_7_2": "06.集成战略/01.傀影与猩红孤钻/月度小队/07. 今日下午茶_Part II",
-    "21.month_chat_rogue_1_7_3": "06.集成战略/01.傀影与猩红孤钻/月度小队/07. 今日下午茶_Part III",
+    "19.month_chat_rogue_1_7_1": "06.集成战略/01.傀影与猩红孤钻/月度小队/07.今日下午茶_Part I",
+    "20.month_chat_rogue_1_7_2": "06.集成战略/01.傀影与猩红孤钻/月度小队/07.今日下午茶_Part II",
+    "21.month_chat_rogue_1_7_3": "06.集成战略/01.傀影与猩红孤钻/月度小队/07.今日下午茶_Part III",
     "22.month_chat_rogue_1_8_1": "06.集成战略/01.傀影与猩红孤钻/月度小队/08.临时搭伙_Part I",
     "23.month_chat_rogue_1_8_2": "06.集成战略/01.傀影与猩红孤钻/月度小队/08.临时搭伙_Part II",
     "24.month_chat_rogue_1_8_3": "06.集成战略/01.傀影与猩红孤钻/月度小队/08.临时搭伙_Part III",
@@ -651,6 +651,29 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
             col_name = dir_name
             collect_text = crlf("\r\n".join(collect_lines) + "\r\n")
             (col_dir / f"{safe_name(col_name)}.txt").write_text(collect_text, "utf-8", newline="")
+
+    # Remove empty fallback directories
+    for subdir_name in special_dirs:
+        src = obt / subdir_name
+        if not src.exists():
+            continue
+        # Find corresponding output dir
+        prefix = special_dirs[subdir_name][1]
+        if prefix:
+            dir_name = f"{prefix}.{special_dirs[subdir_name][0]}"
+        else:
+            dir_name = special_dirs[subdir_name][0]
+        cov_dir = overview_dir / "特殊" / dir_name
+        if cov_dir.exists():
+            # Remove empty fallback subdirs
+            for fallback in ["其他", "其他对话", "月度记录", "挑战", "编录"]:
+                fb = cov_dir / fallback
+                if fb.exists():
+                    try:
+                        if not any(fb.iterdir()):
+                            fb.rmdir()
+                    except OSError:
+                        pass
 
     if special_count > 0:
         print(f"    特殊(obt): {special_count} scenes")
