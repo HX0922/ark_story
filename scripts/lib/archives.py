@@ -2,13 +2,11 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 from collections import defaultdict
 from pathlib import Path
 
 from .parser import find_story_file, safe_name, crlf, parse_dialog
-from .pinyin import pinyin_initial
 
 
 # Alter voice split mapping: base char_id → [(alter_char_id, variant_index)]
@@ -156,7 +154,6 @@ def extract_archives(data_dir: Path, output_dir: Path) -> None:
     archive_dir = output_dir / "剧情一览" / "干员档案"
     archive_dir.mkdir(parents=True, exist_ok=True)
     count = 0
-    written_names: dict[str, int] = {}
 
     for char_id, hb_entry in sorted(hb_data.items()):
         if not isinstance(hb_entry, dict):
@@ -184,7 +181,7 @@ def extract_archives(data_dir: Path, output_dir: Path) -> None:
 
         # Write base form
         write_one_archive(char_id, op_name, story_items, None, chars, archive_dir,
-                           written_names, prof_cn, module_text, record_by_char, story_dir,
+                           prof_cn, module_text, record_by_char, story_dir,
                            ALTER_PROFESSIONS, equip_dict, char_equip, voice_data)
         count += 1
 
@@ -193,7 +190,7 @@ def extract_archives(data_dir: Path, output_dir: Path) -> None:
             pinfo = chars.get(patch_id, {})
             pname = pinfo.get("name", op_name) if isinstance(pinfo, dict) else op_name
             write_one_archive(patch_id, pname, story_items, patch_id, chars, archive_dir,
-                               written_names, prof_cn, module_text, record_by_char, story_dir,
+                               prof_cn, module_text, record_by_char, story_dir,
                                ALTER_PROFESSIONS, equip_dict, char_equip, voice_data)
             count += 1
 
@@ -258,7 +255,7 @@ def build_collected_operators(output_dir: Path) -> None:
 
 def write_one_archive(
     char_id: str, op_name: str, story_items: list, patch_filter: str | None,
-    chars: dict, archive_dir: Path, written_names: dict, prof_cn: dict,
+    chars: dict, archive_dir: Path, prof_cn: dict,
     module_text: dict, record_by_char: dict, story_dir: Path,
     alter_profs: dict | None = None,
     equip_dict: dict | None = None,
@@ -273,16 +270,12 @@ def write_one_archive(
         prof = alter_profs.get(char_id, "")
 
     # Determine filename
-    base_key = op_name
-    count_key = op_name
     if patch_filter:
         # Alter: append profession in parentheses
         cn_prof = prof_cn.get(prof, prof)
         display_name = f"{op_name}({cn_prof})"
-        file_key = f"{op_name}_{char_id}"
     else:
         display_name = op_name
-        file_key = f"{op_name}_{char_id}"
 
     # Build content
     lines: list[str] = [display_name, ""]
@@ -387,10 +380,6 @@ def write_one_archive(
                 lines.append(f"（{unlock}）")
             lines.append(text)
             lines.append("")
-
-    # Subdirectory by pinyin
-    first_char = display_name[0]
-    # (subdir classification no longer used — all files flat)
 
     file_name = f"{safe_name(display_name)}_{char_id}.txt"
     text = crlf("\r\n".join(lines) + "\r\n")
