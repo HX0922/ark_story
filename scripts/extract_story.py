@@ -462,6 +462,7 @@ def _extract_activity_extras(story_dir: Path, overview_dir: Path, collected_dir:
     _SKIP_ACT_DIRS = {
         "bossrush", "guide", "ref", "training", "traininglevel",
         "battleavg", "uiavg", "mark",
+        "act1sandbox", "act6fun",
     }
 
     # Scene name mapping for special activities: act_dir -> {filename_stem: scene_name}
@@ -603,40 +604,47 @@ def _extract_activity_extras(story_dir: Path, overview_dir: Path, collected_dir:
         col_dir = collected_dir / ch_cat
         col_dir.mkdir(parents=True, exist_ok=True)
         
-        for i, (fpath, title) in enumerate(extras, 1):
-            sp_num = max_num + i
+        # Pre-classify extras as mapped/unmapped for correct numbering
+        extras_classified = []
+        for fpath, title in extras:
+            is_mapped = (sp_cat is not None and act in _SPECIAL_SCENE_NAMES
+                         and fpath.stem in _SPECIAL_SCENE_NAMES[act])
+            extras_classified.append((fpath, title, is_mapped))
+
+        # Count mapped files to offset unmapped numbering
+        mapped_count = sum(1 for _, _, m in extras_classified if m)
+        next_unmapped = max_num + mapped_count + 1  # after existing + mapped
+
+        for fpath, title, is_mapped in extras_classified:
             # Strip common prefixes like "隐藏AVG1 " from titles
             clean_title = re.sub(r'^隐藏AVG\d+\s*', '', title)
-            # Use mapped scene name for special activities
-            is_mapped = False
-            if sp_cat is not None and act in _SPECIAL_SCENE_NAMES:
-                scene_map = _SPECIAL_SCENE_NAMES[act]
-                stem = fpath.stem
-                if stem in scene_map:
-                    clean_title = scene_map[stem]
-                    is_mapped = True
+            if is_mapped:
+                clean_title = _SPECIAL_SCENE_NAMES[act][fpath.stem]
+
             if sp_cat is not None:
                 if is_mapped:
                     safe_title = clean_title  # already includes NN. prefix from mapping
                 else:
-                    safe_title = f"{sp_num:02d}.{clean_title}"
+                    safe_title = f"{next_unmapped:02d}.{clean_title}"
+                    next_unmapped += 1
             else:
-                safe_title = f"{sp_num:02d}.SP_{clean_title}"
-            
+                safe_title = f"{next_unmapped:02d}.SP_{clean_title}"
+                next_unmapped += 1
+
             dialog = _parse_dialog(fpath.read_text('utf-8', errors='replace'))
             if not dialog: continue
-            
+
             scene_text = _crlf(f"\r\n\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
             cov_dir.mkdir(parents=True, exist_ok=True)
             (cov_dir / f"{_safe_name(safe_title)}.txt").write_text(scene_text, 'utf-8', newline='')
-            
+
             # Append to collected edition
             collect_path = col_dir / f"{_safe_name(ch_name)}.txt"
             if collect_path.exists():
                 existing_text = collect_path.read_text('utf-8', errors='replace')
                 append_text = f"\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n"
                 collect_path.write_text(existing_text.rstrip('\r\n') + append_text, 'utf-8', newline='')
-            
+
             total_extra += 1
     
     if total_extra > 0:
