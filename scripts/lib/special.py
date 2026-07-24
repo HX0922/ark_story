@@ -307,6 +307,88 @@ SPECIAL_NAME_MAP = {
     "58.month_chat_rogue_2_8_1": "06.集成战略/01.傀影与猩红孤钻/阅读记录/月度_8_Part I",
     "59.month_chat_rogue_2_8_2": "06.集成战略/01.傀影与猩红孤钻/阅读记录/月度_8_Part II",
     "60.month_chat_rogue_2_8_3": "06.集成战略/01.傀影与猩红孤钻/阅读记录/月度_8_Part III",
+    # rogue_3 monthrecord (idx 90-113, 8 months × 3 parts)
+    "90.month_record_rogue_3_1_1": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_1_Part I",
+    "91.month_record_rogue_3_1_2": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_1_Part II",
+    "92.month_record_rogue_3_1_3": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_1_Part III",
+    "93.month_record_rogue_3_2_1": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_2_Part I",
+    "94.month_record_rogue_3_2_2": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_2_Part II",
+    "95.month_record_rogue_3_2_3": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_2_Part III",
+    "96.month_record_rogue_3_3_1": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_3_Part I",
+    "97.month_record_rogue_3_3_2": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_3_Part II",
+    "98.month_record_rogue_3_3_3": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_3_Part III",
+    "99.month_record_rogue_3_4_1": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_4_Part I",
+    "100.month_record_rogue_3_4_2": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_4_Part II",
+    "101.month_record_rogue_3_4_3": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_4_Part III",
+    "102.month_record_rogue_3_5_1": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_5_Part I",
+    "103.month_record_rogue_3_5_2": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_5_Part II",
+    "104.month_record_rogue_3_5_3": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_5_Part III",
+    "105.month_record_rogue_3_6_1": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_6_Part I",
+    "106.month_record_rogue_3_6_2": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_6_Part II",
+    "107.month_record_rogue_3_6_3": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_6_Part III",
+    "108.month_record_rogue_3_7_1": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_7_Part I",
+    "109.month_record_rogue_3_7_2": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_7_Part II",
+    "110.month_record_rogue_3_7_3": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_7_Part III",
+    "111.month_record_rogue_3_8_1": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_8_Part I",
+    "112.month_record_rogue_3_8_2": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_8_Part II",
+    "113.month_record_rogue_3_8_3": "06.集成战略/03.探索者的银凇止境/阅读记录/月度_8_Part III",
+    # rogue_4 monthrecord (idx 134-157, 8 months × 3 parts)
+    "134.month_record_rogue_4_1_1": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_1_Part I",
+    "135.month_record_rogue_4_1_2": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_1_Part II",
+    "136.month_record_rogue_4_1_3": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_1_Part III",
+    "137.month_record_rogue_4_2_1": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_2_Part I",
+    "138.month_record_rogue_4_2_2": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_2_Part II",
+    "139.month_record_rogue_4_2_3": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_2_Part III",
+    "140.month_record_rogue_4_3_1": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_3_Part I",
+    "141.month_record_rogue_4_3_2": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_3_Part II",
+    "142.month_record_rogue_4_3_3": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_3_Part III",
+    "143.month_record_rogue_4_4_1": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_4_Part I",
+    "144.month_record_rogue_4_4_2": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_4_Part II",
+    "145.month_record_rogue_4_4_3": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_4_Part III",
+    "146.month_record_rogue_4_5_1": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_5_Part I",
+    "147.month_record_rogue_4_5_2": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_5_Part II",
+    "148.month_record_rogue_4_5_3": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_5_Part III",
+    "149.month_record_rogue_4_6_1": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_6_Part I",
+    "150.month_record_rogue_4_6_2": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_6_Part II",
+    "151.month_record_rogue_4_6_3": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_6_Part III",
+    "152.month_record_rogue_4_7_1": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_7_Part I",
+    "153.month_record_rogue_4_7_2": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_7_Part II",
+    "154.month_record_rogue_4_7_3": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_7_Part III",
+    "155.month_record_rogue_4_8_1": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_8_Part I",
+    "156.month_record_rogue_4_8_2": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_8_Part II",
+    "157.month_record_rogue_4_8_3": "06.集成战略/04.萨卡兹的无终奇语/阅读记录/月度_8_Part III",
+    # rogue_5 monthrecord (idx 178-201, 8 months × 3 parts)
+    "178.month_record_rogue_5_1_1": "06.集成战略/05.岁的界园志异/阅读记录/月度_1_Part I",
+    "179.month_record_rogue_5_1_2": "06.集成战略/05.岁的界园志异/阅读记录/月度_1_Part II",
+    "180.month_record_rogue_5_1_3": "06.集成战略/05.岁的界园志异/阅读记录/月度_1_Part III",
+    "181.month_record_rogue_5_2_1": "06.集成战略/05.岁的界园志异/阅读记录/月度_2_Part I",
+    "182.month_record_rogue_5_2_2": "06.集成战略/05.岁的界园志异/阅读记录/月度_2_Part II",
+    "183.month_record_rogue_5_2_3": "06.集成战略/05.岁的界园志异/阅读记录/月度_2_Part III",
+    "184.month_record_rogue_5_3_1": "06.集成战略/05.岁的界园志异/阅读记录/月度_3_Part I",
+    "185.month_record_rogue_5_3_2": "06.集成战略/05.岁的界园志异/阅读记录/月度_3_Part II",
+    "186.month_record_rogue_5_3_3": "06.集成战略/05.岁的界园志异/阅读记录/月度_3_Part III",
+    "187.month_record_rogue_5_4_1": "06.集成战略/05.岁的界园志异/阅读记录/月度_4_Part I",
+    "188.month_record_rogue_5_4_2": "06.集成战略/05.岁的界园志异/阅读记录/月度_4_Part II",
+    "189.month_record_rogue_5_4_3": "06.集成战略/05.岁的界园志异/阅读记录/月度_4_Part III",
+    "190.month_record_rogue_5_5_1": "06.集成战略/05.岁的界园志异/阅读记录/月度_5_Part I",
+    "191.month_record_rogue_5_5_2": "06.集成战略/05.岁的界园志异/阅读记录/月度_5_Part II",
+    "192.month_record_rogue_5_5_3": "06.集成战略/05.岁的界园志异/阅读记录/月度_5_Part III",
+    "193.month_record_rogue_5_6_1": "06.集成战略/05.岁的界园志异/阅读记录/月度_6_Part I",
+    "194.month_record_rogue_5_6_2": "06.集成战略/05.岁的界园志异/阅读记录/月度_6_Part II",
+    "195.month_record_rogue_5_6_3": "06.集成战略/05.岁的界园志异/阅读记录/月度_6_Part III",
+    "196.month_record_rogue_5_7_1": "06.集成战略/05.岁的界园志异/阅读记录/月度_7_Part I",
+    "197.month_record_rogue_5_7_2": "06.集成战略/05.岁的界园志异/阅读记录/月度_7_Part II",
+    "198.month_record_rogue_5_7_3": "06.集成战略/05.岁的界园志异/阅读记录/月度_7_Part III",
+    "199.month_record_rogue_5_8_1": "06.集成战略/05.岁的界园志异/阅读记录/月度_8_Part I",
+    "200.month_record_rogue_5_8_2": "06.集成战略/05.岁的界园志异/阅读记录/月度_8_Part II",
+    "201.month_record_rogue_5_8_3": "06.集成战略/05.岁的界园志异/阅读记录/月度_8_Part III",
+    # rogue_6 monthrecord (idx 211-216, 2 months × 3 parts)
+    "211.month_record_rogue_6_1_1": "06.集成战略/06.沉沦者的黑流树海/阅读记录/月度_1_Part I",
+    "212.month_record_rogue_6_1_2": "06.集成战略/06.沉沦者的黑流树海/阅读记录/月度_1_Part II",
+    "213.month_record_rogue_6_1_3": "06.集成战略/06.沉沦者的黑流树海/阅读记录/月度_1_Part III",
+    "214.month_record_rogue_6_2_1": "06.集成战略/06.沉沦者的黑流树海/阅读记录/月度_2_Part I",
+    "215.month_record_rogue_6_2_2": "06.集成战略/06.沉沦者的黑流树海/阅读记录/月度_2_Part II",
+    "216.month_record_rogue_6_2_3": "06.集成战略/06.沉沦者的黑流树海/阅读记录/月度_2_Part III",
     "61.challenge_rogue_3_1_1": "06.集成战略/03.探索者的银凇止境/迷途所见/01.失败的科考记录",
     "62.challenge_rogue_3_1_10": "06.集成战略/03.探索者的银凇止境/迷途所见/10.未能融化的冰雪",
     "63.challenge_rogue_3_1_11": "06.集成战略/03.探索者的银凇止境/迷途所见/11.完全归纳推理",
@@ -400,12 +482,45 @@ SPECIAL_NAME_MAP = {
 }
 
 
+def _load_challenge_des(story_dir: Path) -> dict[tuple[str, int], str]:
+    """Load roguelike challenge descriptions keyed by (season, challenge_num)."""
+    result: dict[tuple[str, int], str] = {}
+    topic_path = story_dir.parent / "excel" / "roguelike_topic_table.json"
+    if not topic_path.exists():
+        return result
+    try:
+        topic_tbl = json.loads(topic_path.read_text("utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return result
+    for season, sdata in (topic_tbl.get("details") or {}).items():
+        if not isinstance(sdata, dict):
+            continue
+        challenges = sdata.get("challenges") or {}
+        if not isinstance(challenges, dict):
+            continue
+        for ch_key, ch_data in challenges.items():
+            if not isinstance(ch_data, dict):
+                continue
+            m = re.match(rf"^{re.escape(season)}_challenge_(\d+)$", ch_key)
+            if not m:
+                continue
+            des = ch_data.get("challengeDes", "")
+            if des:
+                result[(season, int(m.group(1)))] = des
+    return result
+
+
+# Match challenge scene names like "challenge_rogue_3_1_5" → season=3, num=5
+_CHALLENGE_RE = re.compile(r"^challenge_rogue_(\d+)_\d+_(\d+)$")
+
+
 def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path) -> None:
     """Extract special content from obt/ subdirectories."""
     obt = story_dir / "obt"
     if not obt.exists():
         return
 
+    challenge_des = _load_challenge_des(story_dir)
     special_count = 0
 
     for subdir, (display_name, prefix) in special_dirs.items():
@@ -470,6 +585,12 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
             dialog = parse_dialog(content)
             if not dialog:
                 continue
+            # Inject challengeDes as the first line for roguelike challenge scenes
+            m_ch = _CHALLENGE_RE.match(scene_name)
+            if m_ch:
+                des = challenge_des.get((f"rogue_{m_ch.group(1)}", int(m_ch.group(2))))
+                if des:
+                    dialog.insert(0, des)
             scene_text = crlf(f"\r\n\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
             (file_cov_dir / f"{safe_name(safe_title)}.txt").write_text(scene_text, "utf-8", newline="")
 
