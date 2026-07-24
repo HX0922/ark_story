@@ -443,6 +443,82 @@ def _extract_stories(data_dir: Path, output_dir: Path) -> None:
 def _extract_activity_extras(story_dir: Path, overview_dir: Path, collected_dir: Path,
                               chapter_info: dict, review_path: Path) -> None:
     """Scan activity dirs for hidden/st files not in review_table, add as SP scenes."""
+    # Special activity directories → (category, subdir_path)
+    _SPECIAL_ACT_DIRS = {
+        "act1lock": ("特殊", "02.荷谟伊智境"),
+        "act3fun": ("特殊", "00.四月辑录/03.狂弹要塞！罗德大兵集结"),
+        "act4fun": ("特殊", "00.四月辑录/04.主播U：全能系美少女"),
+        "act5fun": ("特殊", "00.四月辑录/05.好得不能再好了！泰拉投资大师课"),
+        "act5d1": ("特殊", "01.危机合约"),
+        "act7fun": ("特殊", "00.四月辑录/07.Rhodes Island Epic 黑色博士坠落"),
+        "act8d2": ("特殊", "00.四月辑录/01.断罪者的挑战状"),
+        "act12d6": ("特殊", "05.集成战略/01.刻俄柏的灰蕈迷境"),
+        "act17d1": ("特殊", "活动/01.多维合作"),
+        "act17d7": ("特殊", "00.四月辑录/02.泰拉 说唱之夜！"),
+        "act1vautochess": ("特殊", "活动/03.卫戍协议"),
+    }
+
+    # Skip these activity directories entirely
+    _SKIP_ACT_DIRS = {
+        "bossrush", "guide", "ref", "training", "traininglevel",
+        "battleavg", "uiavg", "mark",
+    }
+
+    # Scene name mapping for special activities: act_dir -> {filename_stem: scene_name}
+    _SPECIAL_SCENE_NAMES = {
+        "act1lock": {
+            "level_act1lock_entry": "01.固定开头AVG",
+            "level_act1lock_st01": "02.开头AVG",
+            "level_act1lock_st02": "03.结尾AVG",
+        },
+        "act3fun": {
+            "level_act3fun_entry": "01.狂弹要塞",
+            "level_act3fun_03_end": "02.BF-3 没想到还有一关",
+        },
+        "act4fun": {
+            "level_act4fun_entry": "01.新星主播",
+            "level_act4fun_01_end": "02.再也没有什么能阻止她了",
+            "level_act4fun_02_end": "03.警惕新型金融诈骗",
+            "level_act4fun_03_end": "04.她不禁开始思索是谁动了自己的瘤奶",
+            "level_act4fun_04_end": "05.一生四，四生三，三生万物",
+            "level_act4fun_05_end": "06.断罪者最喜欢的一集",
+            "level_act4fun_06_end": "07.敬请收看：爱、主播&单推人",
+            "level_act4fun_07_end": "08.就那样吧",
+        },
+        "act5fun": {
+            "level_act5fun_entry": "01.金牌讲师",
+            "level_act5fun_01_end": "02.IM-1 水中捞月",
+        },
+        "act7fun": {
+            "level_act7fun_entry": "01.摧毁他们，不择手段",
+            "level_act7fun_01_end": "02.RE-1 活动手指",
+            "level_act7fun_02_end": "03.RE-2 正式开打",
+            "level_act7fun_03_end": "04.RE-3 狂轰乱炸",
+            "level_act7fun_04_end": "05.RE-4 兵力压制",
+            "level_act7fun_05_end": "06.RE-5 渐入佳境",
+            "level_act7fun_06_end": "07.RE-6 最终考核",
+        },
+        "act8d2": {
+            "level_act8d2_entry": "01.艺术之神",
+        },
+        "act12d6": {
+            "level_act12d6_entry": "01.序章",
+            "level_act12d6_ending_1": "02.迷尘幻梦",
+            "level_act12d6_ending_2": "03.茫然行者",
+            "level_act12d6_ending_3": "04.归于荒野",
+        },
+        "act17d1": {
+            "level_act17d1_entry": "01.多维合作",
+        },
+        "act17d7": {
+            "level_act17d7_entry": "01.嘻哈之王",
+            "level_act17d7_01_end": "02.LTTB Extraordinary rap battle!",
+        },
+        "act1vautochess": {
+            "level_act1vautochess_entry": "01.卫戍协议",
+        },
+    }
+
     review_tbl = json.loads(review_path.read_text("utf-8"))
     
     # Build known storyTxt set
@@ -471,6 +547,16 @@ def _extract_activity_extras(story_dir: Path, overview_dir: Path, collected_dir:
     for act in sorted(os.listdir(act_dir)):
         act_path = act_dir / act
         if not act_path.is_dir(): continue
+
+        # Skip blacklisted directories
+        if act in _SKIP_ACT_DIRS:
+            continue
+
+        # Determine correct category for this activity
+        if act in _SPECIAL_ACT_DIRS:
+            sp_cat, sp_subdir = _SPECIAL_ACT_DIRS[act]
+        else:
+            sp_cat, sp_subdir = None, None
         
         # Find hidden/extras
         extras = []
@@ -487,6 +573,9 @@ def _extract_activity_extras(story_dir: Path, overview_dir: Path, collected_dir:
             else:
                 m2 = re.search(r'HEADER[^)]*\)\]\s*(.+)', content)
                 title = m2.group(1).strip() if m2 else f.stem
+            # If regex2 captured a line starting with [ (e.g. stage directions), fallback to stem
+            if title.startswith("["):
+                title = f.stem
             
             if title and not title.startswith('['):
                 # Truncate long titles to avoid filesystem limits
@@ -497,10 +586,14 @@ def _extract_activity_extras(story_dir: Path, overview_dir: Path, collected_dir:
         if not extras: continue
         
         # Find which chapter this belongs to
-        rid = act_to_rid.get(act, act)
-        ch = chapter_info.get(rid, {"name": act, "category": "支线"})
-        ch_name = ch.get("name", act)
-        ch_cat = ch.get("category", "支线")
+        if sp_cat is not None:
+            ch_cat = sp_cat
+            ch_name = sp_subdir
+        else:
+            rid = act_to_rid.get(act, act)
+            ch = chapter_info.get(rid, {"name": act, "category": "支线"})
+            ch_name = ch.get("name", act)
+            ch_cat = ch.get("category", "支线")
         
         # Find max scene number in existing chapter
         cov_dir = overview_dir / ch_cat / ch_name
@@ -514,7 +607,21 @@ def _extract_activity_extras(story_dir: Path, overview_dir: Path, collected_dir:
             sp_num = max_num + i
             # Strip common prefixes like "隐藏AVG1 " from titles
             clean_title = re.sub(r'^隐藏AVG\d+\s*', '', title)
-            safe_title = f"{sp_num:02d}.SP_{clean_title}"
+            # Use mapped scene name for special activities
+            is_mapped = False
+            if sp_cat is not None and act in _SPECIAL_SCENE_NAMES:
+                scene_map = _SPECIAL_SCENE_NAMES[act]
+                stem = fpath.stem
+                if stem in scene_map:
+                    clean_title = scene_map[stem]
+                    is_mapped = True
+            if sp_cat is not None:
+                if is_mapped:
+                    safe_title = clean_title  # already includes NN. prefix from mapping
+                else:
+                    safe_title = f"{sp_num:02d}.{clean_title}"
+            else:
+                safe_title = f"{sp_num:02d}.SP_{clean_title}"
             
             dialog = _parse_dialog(fpath.read_text('utf-8', errors='replace'))
             if not dialog: continue
