@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Build 合集版 from 剧情一览 output — pure post-processing, no ordering logic needed."""
+from __future__ import annotations
+
+import argparse
+import os
+from pathlib import Path
+
+
+def _crlf(text: str) -> str:
+    return text.replace("\r\n", "\n").replace("\n", "\r\n")
+
+
+def _collect_chapter(chapter_dir: Path, collect_path: Path) -> None:
+    """Concatenate all .txt files in chapter_dir into collect_path, with chapter header."""
+    txt_files = sorted(chapter_dir.glob("*.txt"))
+    if not txt_files:
+        return
+
+    chapter_name = chapter_dir.name
+    lines = [f"《{chapter_name}》", ""]
+
+    for tf in txt_files:
+        content = tf.read_text("utf-8", errors="replace")
+        # Strip leading blank lines and trailing whitespace
+        content = content.strip("\r\n")
+        lines.append(content)
+        lines.append("")
+
+    text = _crlf("\r\n".join(lines))
+    collect_path.parent.mkdir(parents=True, exist_ok=True)
+    collect_path.write_text(text, "utf-8", newline="")
+
+
+def _collect_special(overview_dir: Path, collected_dir: Path) -> None:
+    """Build 合集版/特殊 from 剧情一览/特殊."""
+    special_dir = overview_dir / "特殊"
+    if not special_dir.exists():
+        return
+
+    out = collected_dir / "特殊"
+    out.mkdir(parents=True, exist_ok=True)
+
+    for entry in sorted(special_dir.iterdir()):
+        if not entry.is_dir():
+            continue
+
+        name = entry.name  # e.g. "00.四月辑录", "06.集成战略", "01.危机合约"
+
+        # 集成战略: per-season collected files
+        if name == "06.集成战略":
+            for season in sorted(entry.iterdir()):
+                if not season.is_dir() or not season.name[0].isdigit():
+                    # Skip non-season dirs like "挑战", "编录" etc if any remain
+                    if season.is_dir():
+                        # Sub-folders within seasons like 月度小队, 刻时碑林
+                        # — already part of the season directory structure,
+                        # handled during the season collect
+                        pass
+                    continue
+                season_name = season.name  # "00.刻俄柏的灰蕈迷境"
+                # Remove number prefix: "00.刻俄柏的灰蕈迷境" → "刻俄柏的灰蕈迷境"
+                clean = season_name.split(".", 1)[1] if "." in season_name else season_name
+                collect_file = out / f"06.集成战略_{clean}.txt"
+
+                # Collect ALL .txt files recursively within the season dir
+                all_files = sorted(season.rglob("*.txt"))
+                lines = [f"《06.集成战略——{clean}》", ""]
+                for tf in all_files:
+                    content = tf.read_text("utf-8", errors="replace").strip("\r\n")
+                    lines.append(content)
+                    lines.append("")
+                text = _crlf("\r\n".join(lines))
+                collect_file.write_text(text, "utf-8", newline="")
+        else:
+            # All other categories: single collected file per category
+            collect_file = out / f"{name}.txt"
+            all_files = sorted(entry.rglob("*.txt"))
+            if not all_files:
+                continue
+            lines = [f"《{name}》", ""]
+            for tf in all_files:
+                content = tf.read_text("utf-8", errors="replace").strip("\r\n")
+                lines.append(content)
+                lines.append("")
+            text = _crlf("\r\n".join(lines))
+            collect_file.write_text(text, "utf-8", newline="")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Build 合集版 from 剧情一览 output")
+    parser.add_argument("--overview", default="output/剧情一览",
+                        help="Path to 剧情一览 directory")
+    parser.add_argument("--output", default="output/合集版",
+                        help="Output directory for 合集版")
+    args = parser.parse_args()
+
+    overview = Path(args.overview)
+    collected = Path(args.output)
+
+    if collected.exists():
+        import shutil
+        shutil.rmtree(collected)
+    collected.mkdir(parents=True, exist_ok=True)
+
+    # Regular categories: 主线, 支线, 故事集
+    for cat in ["主线", "支线", "故事集"]:
+        cat_dir = overview / cat
+        if not cat_dir.exists():
+            continue
+        out_dir = collected / cat
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for ch in sorted(cat_dir.iterdir()):
+            if ch.is_dir():
+                _collect_chapter(ch, out_dir / f"{ch.name}.txt")
+
+    # 特殊
+    _collect_special(overview, collected)
+
+    # 干员 (from 干员档案)
+    op_dir = overview / "干员档案"
+    if op_dir.exists():
+        out = collected / "干员"
+        out.mkdir(parents=True, exist_ok=True)
+        for f in sorted(op_dir.glob("*.txt")):
+            content = f.read_text("utf-8", errors="replace").strip("\r\n")
+            (out / f.name).write_text(content, "utf-8", newline="")
+
+    total = sum(1 for _ in collected.rglob("*.txt"))
+    print(f"  合集版: {total} files")
+
+
+if __name__ == "__main__":
+    main()

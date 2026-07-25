@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import argparse
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 from scripts.stories import extract_stories
@@ -38,6 +40,12 @@ def main():
 
     print("\n=== 干员档案 ===")
     extract_archives(data_dir, output_dir)
+
+    print("\n=== 合集版 ===")
+    collect_script = Path(__file__).parent / "scripts" / "collect.py"
+    subprocess.run([sys.executable, str(collect_script),
+                    "--overview", str(output_dir / "剧情一览"),
+                    "--output", str(output_dir / "合集版")])
 
     print(f"\nDone: {output_dir}")
 

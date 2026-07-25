@@ -38,16 +38,13 @@ def extract_stories(data_dir: Path, output_dir: Path) -> None:
 
     # Write output
     story_overview_dir = output_dir / "剧情一览"
-    collected_dir = output_dir / "合集版"
 
     for cat_name, cat_scenes in sorted(chapter_scenes.items()):
         if not cat_scenes:
             continue
 
         cov_dir = story_overview_dir / cat_name
-        col_dir = collected_dir / cat_name
         cov_dir.mkdir(parents=True, exist_ok=True)
-        col_dir.mkdir(parents=True, exist_ok=True)
 
         # Group by chapter
         by_chapter: dict[str, list[dict]] = defaultdict(list)
@@ -147,7 +144,6 @@ def extract_stories(data_dir: Path, output_dir: Path) -> None:
             else:
                 col_name = ch_name
                 collect_text = crlf("\r\n".join(collect_lines) + "\r\n")
-                (col_dir / f"{safe_name(col_name)}.txt").write_text(collect_text, "utf-8", newline="")
 
     # Summary
     total = sum(len(s) for s in chapter_scenes.values())
@@ -156,17 +152,9 @@ def extract_stories(data_dir: Path, output_dir: Path) -> None:
         chs = len(set(s["chapter_name"] for s in scenes))
         print(f"    {cat}: {len(scenes)} scenes in {chs} chapters")
 
-    # Remove empty 合集版/干员密录 (no collected edition for operator records)
-    dm_col = collected_dir / "干员密录"
-    if dm_col.exists():
-        try:
-            dm_col.rmdir()
-        except OSError:
-            pass
-
     # 4. Special content from obt/ subdirectories (not in story_review_table)
-    extract_special_obt(story_dir, story_overview_dir, collected_dir)
+    extract_special_obt(story_dir, story_overview_dir, output_dir / "合集版")
 
     # 5. Extra hidden scenes from activity directories (not in review_table)
-    extract_activity_extras(story_dir, story_overview_dir, collected_dir, chapter_info,
+    extract_activity_extras(story_dir, story_overview_dir, output_dir / "合集版", chapter_info,
                              excel_dir / "story_review_table.json")
