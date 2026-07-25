@@ -65,6 +65,6 @@ python scripts/collect.py --overview output/剧情一览 --output output/合集�
 
 ## 许可
 
-本项目代码基于 [AGPL-3.0](https://github.com/yuanyan3060/ArknightsGameResource?tab=AGPL-3.0-1-ov-file) 许可发布。
+本项目代码基于 [AGPL-3.0](LICENSE) 许可发布。
 
 本项目所有静态资源（剧情文本、干员档案等）版权均属于 **Arknights / 上海鹰角网络科技有限公司**，仅用于学习与交流，如有侵权请联系删除。
