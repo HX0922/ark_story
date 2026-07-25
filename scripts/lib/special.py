@@ -663,6 +663,7 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
 
     challenge_des = _load_challenge_des(story_dir)
     special_count = 0
+    collected_entries: list[tuple[str, list[str], str | None]] = []
 
     for subdir, (display_name, prefix) in special_dirs.items():
         src = obt / subdir
@@ -749,6 +750,7 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
 
             # Handle duplicate mappings: same source → multiple output names
             base_stem = scene_name
+            appended = False
             for alt_prefix in range(1, 100):
                 alt_key = f"{alt_prefix:02d}.{base_stem}"
                 if alt_key == safe_title:
@@ -766,9 +768,23 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
                     alt_text = crlf(f"\r\n\r\n{alt_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
                     (alt_cov_dir / f"{safe_name(alt_title)}.txt").write_text(alt_text, "utf-8", newline="")
                     special_count += 1
-                    _append_collected(alt_title, dialog, alt_mapped)
-            _append_collected(safe_title, dialog, mapped)
+                    collected_entries.append((alt_title, dialog, alt_mapped))
+                    appended = True
+            if not appended:
+                collected_entries.append((safe_title, dialog, mapped))
             special_count += 1
+
+        def _collected_sort_key(entry):
+            title = entry[0]
+            m = re.match(r"^(\d+)\.", title)
+            if m:
+                return (0, int(m.group(1)), title)
+            return (1, 0, title)
+
+        collected_entries.sort(key=_collected_sort_key)
+        for title, dialog, mapped_value in collected_entries:
+            _append_collected(title, dialog, mapped_value)
+        collected_entries.clear()
 
         # Roguelike seasons use per-season collected files; remove any
         # leftover big combined file (e.g., 06.集成战略.txt) if it exists.
