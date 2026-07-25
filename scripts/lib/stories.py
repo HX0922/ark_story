@@ -156,6 +156,14 @@ def extract_stories(data_dir: Path, output_dir: Path) -> None:
         chs = len(set(s["chapter_name"] for s in scenes))
         print(f"    {cat}: {len(scenes)} scenes in {chs} chapters")
 
+    # Remove empty 合集版/干员密录 (no collected edition for operator records)
+    dm_col = collected_dir / "干员密录"
+    if dm_col.exists():
+        try:
+            dm_col.rmdir()
+        except OSError:
+            pass
+
     # 4. Special content from obt/ subdirectories (not in story_review_table)
     extract_special_obt(story_dir, story_overview_dir, collected_dir)
 
