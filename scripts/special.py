@@ -211,7 +211,7 @@ def extract_activity_extras(story_dir: Path, overview_dir: Path, collected_dir: 
             dialog = parse_dialog(fpath.read_text('utf-8', errors='replace'))
             if not dialog: continue
 
-            scene_text = crlf(f"\r\n\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
+            scene_text = crlf(f"{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
             cov_dir.mkdir(parents=True, exist_ok=True)
             (cov_dir / f"{safe_name(safe_title)}.txt").write_text(scene_text, 'utf-8', newline='')
 
@@ -745,7 +745,7 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
                 des = challenge_des.get((f"rogue_{m_ch.group(1)}", int(m_ch.group(2))))
                 if des:
                     dialog.insert(0, des)
-            scene_text = crlf(f"\r\n\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
+            scene_text = crlf(f"{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
             (file_cov_dir / f"{safe_name(safe_title)}.txt").write_text(scene_text, "utf-8", newline="")
 
             # Handle duplicate mappings: same source → multiple output names
@@ -765,7 +765,7 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
                     else:
                         alt_cov_dir = cov_dir
                     alt_cov_dir.mkdir(parents=True, exist_ok=True)
-                    alt_text = crlf(f"\r\n\r\n{alt_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
+                    alt_text = crlf(f"{alt_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
                     (alt_cov_dir / f"{safe_name(alt_title)}.txt").write_text(alt_text, "utf-8", newline="")
                     special_count += 1
                     collected_entries.append((alt_title, dialog, alt_mapped))

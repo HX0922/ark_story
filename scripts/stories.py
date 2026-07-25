@@ -123,7 +123,7 @@ def extract_stories(data_dir: Path, output_dir: Path) -> None:
                     continue
 
                 # Individual scene file
-                scene_text = crlf(f"\r\n\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
+                scene_text = crlf(f"{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
                 if cat_name == "干员密录":
                     op_code = op_name_map.get(scene.get("chapter_id", ""), "")
                     if op_code:
