@@ -6,7 +6,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from .parser import find_story_file, safe_name, crlf, parse_dialog
+from scripts.parser import find_story_file, safe_name, crlf, parse_dialog
 
 
 # Alter voice split mapping: base char_id → [(alter_char_id, variant_index)]

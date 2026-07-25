@@ -6,7 +6,7 @@ import os
 import re
 from pathlib import Path
 
-from .parser import parse_dialog, crlf, safe_name
+from scripts.parser import parse_dialog, crlf, safe_name
 
 
 # Special activity directories → (category, subdir_path)
@@ -234,7 +234,7 @@ def extract_activity_extras(story_dir: Path, overview_dir: Path, collected_dir: 
             act_col_path = col_dir / f"{safe_name(col_name)}.txt"
             if act_col_path.exists():
                 existing_text = act_col_path.read_text("utf-8", errors="replace")
-                append_text = f"\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n"
+                append_text = f"\r\n\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n"
                 act_col_path.write_text(existing_text.rstrip("\r\n") + append_text, "utf-8", newline="")
             else:
                 collect_text = crlf(f"《{col_name}》\r\n\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
@@ -702,7 +702,7 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
                     col_title = f"{parts[0]}_{season}"
             if cur_col_path.exists():
                 existing = cur_col_path.read_text("utf-8", errors="replace")
-                append_text = f"\r\n{title}\r\n\r\n" + "\r\n".join(dl) + "\r\n"
+                append_text = f"\r\n\r\n{title}\r\n\r\n" + "\r\n".join(dl) + "\r\n"
                 cur_col_path.write_text(existing.rstrip("\r\n") + append_text, "utf-8", newline="")
             else:
                 content = crlf(f"《{col_title}》\r\n\r\n{title}\r\n\r\n" + "\r\n".join(dl) + "\r\n")
@@ -775,11 +775,32 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
             special_count += 1
 
         def _collected_sort_key(entry):
-            title = entry[0]
+            title, dialog, mapped = entry
             m = re.match(r"^(\d+)\.", title)
-            if m:
-                return (0, int(m.group(1)), title)
-            return (1, 0, title)
+            num = int(m.group(1)) if m else 0
+
+            # Extract content-type folder from mapped value, e.g.
+            # "06.集成战略/01.傀影与猩红孤钻/月度小队/01.卡兹戴尔联谊会_Part I"
+            folder = ""
+            if mapped:
+                parts = mapped.split("/")
+                if len(parts) >= 3:
+                    folder = parts[2]
+
+            if title.startswith("00."):
+                group = 0  # 序章
+            elif not folder:
+                group = 1  # 结局/普通场景
+            elif folder in ("刻时碑林", "边缘历史集", "预言诗篇", "界园秘辛", "分形索引"):
+                group = 2  # endbook
+            elif folder in ("月度小队", "追忆映射", "探索者档案", "讲述者列表", "游览者列表", "实践者列表"):
+                group = 3  # monthrecord
+            elif folder == "迷途所见":
+                group = 4  # challenge
+            else:
+                group = 1
+
+            return (group, num, title)
 
         collected_entries.sort(key=_collected_sort_key)
         for title, dialog, mapped_value in collected_entries:

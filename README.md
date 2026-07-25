@@ -5,7 +5,7 @@
 ## 使用
 
 ```bash
-python scripts/extract_story.py --data /path/to/gamedata --output /path/to/output
+python extract_story.py --data /path/to/gamedata --output /path/to/output
 ```
 
 数据目录需包含 `excel/` 和 `story/` 子目录（即解包后的 ArknightsGameData 根目录）。
