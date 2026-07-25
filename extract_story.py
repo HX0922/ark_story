@@ -2,7 +2,7 @@
 """Extract Arknights story text from game data into readable format.
 
 Usage:
-    python scripts/extract_story.py [--data DATA_DIR] [--output OUTPUT_DIR]
+    python extract_story.py [--data DATA_DIR] [--output OUTPUT_DIR]
 """
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ import argparse
 import shutil
 from pathlib import Path
 
-from lib.stories import extract_stories
-from lib.archives import extract_archives
+from scripts.stories import extract_stories
+from scripts.archives import extract_archives
 
 
 def main():

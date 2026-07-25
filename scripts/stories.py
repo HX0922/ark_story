@@ -6,9 +6,9 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-from .parser import parse_dialog, crlf, find_story_file, safe_name
-from .chapters import load_chapter_info, load_scenes
-from .special import extract_special_obt, extract_activity_extras
+from scripts.parser import parse_dialog, crlf, find_story_file, safe_name
+from scripts.chapters import load_chapter_info, load_scenes
+from scripts.special import extract_special_obt, extract_activity_extras
 
 
 def extract_stories(data_dir: Path, output_dir: Path) -> None:
