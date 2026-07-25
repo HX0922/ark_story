@@ -66,7 +66,15 @@ def _collect_special(overview_dir: Path, collected_dir: Path) -> None:
                 # Collect ALL .txt files recursively within the season dir
                 all_files = sorted(season.rglob("*.txt"))
                 lines = [f"《06.集成战略——{clean}》", ""]
+                last_subdir = None
                 for tf in all_files:
+                    # Determine sub-directory relative to season root
+                    rel = tf.relative_to(season)
+                    subdir = str(rel.parent) if rel.parent != Path(".") else None
+                    if subdir and subdir != last_subdir:
+                        lines.append(subdir)
+                        lines.append("")
+                        last_subdir = subdir
                     content = tf.read_text("utf-8", errors="replace").strip("\r\n")
                     lines.append(content)
                     lines.append("")
@@ -79,7 +87,14 @@ def _collect_special(overview_dir: Path, collected_dir: Path) -> None:
             if not all_files:
                 continue
             lines = [f"《{name}》", ""]
+            last_subdir = None
             for tf in all_files:
+                rel = tf.relative_to(entry)
+                subdir = str(rel.parent) if rel.parent != Path(".") else None
+                if subdir and subdir != last_subdir:
+                    lines.append(subdir)
+                    lines.append("")
+                    last_subdir = subdir
                 content = tf.read_text("utf-8", errors="replace").strip("\r\n")
                 lines.append(content)
                 lines.append("")
