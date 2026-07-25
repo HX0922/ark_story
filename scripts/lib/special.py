@@ -235,7 +235,7 @@ special_dirs = {
     "rune": ("危机合约", "01"),
     "sandboxperm": ("生息演算", "07"),
     "legion": ("保全派驻", "04"),
-    "record": ("主线", ""),
+    "record": ("主线补充", "08"),
 }
 
 # Content-based name mapping (built from sample comparison)
@@ -504,7 +504,105 @@ SPECIAL_NAME_MAP = {
     "208.endbook_rogue_6_3_1": "06.集成战略/06.沉沦者的黑流树海/分形索引/03.纠缠，调和_Part I",
     "209.endbook_rogue_6_3_2": "06.集成战略/06.沉沦者的黑流树海/分形索引/03.纠缠，调和_Part II",
     "210.endbook_rogue_6_3_3": "06.集成战略/06.沉沦者的黑流树海/分形索引/03.纠缠，调和_Part III",
+    # obt/record (idx 1-35, 8+9+9+9 files for main_10-13 supplementary notes)
+    "01.text_main_10_note_1": "08.主线补充/01.未署名的笔记本/几页笔记(1)",
+    "02.text_main_10_note_2": "08.主线补充/01.未署名的笔记本/几页笔记(2)",
+    "03.text_main_10_note_3": "08.主线补充/01.未署名的笔记本/几页笔记(3)",
+    "04.text_main_10_note_4": "08.主线补充/01.未署名的笔记本/几页笔记(4)",
+    "05.text_main_10_note_5": "08.主线补充/01.未署名的笔记本/几页笔记(5)",
+    "06.text_main_10_note_6": "08.主线补充/01.未署名的笔记本/几页笔记(6)",
+    "07.text_main_10_note_7": "08.主线补充/01.未署名的笔记本/几页笔记(7)",
+    "08.text_main_10_note_8": "08.主线补充/01.未署名的笔记本/几页笔记(8)",
+    "09.text_main_11_note_1": "08.主线补充/02.塔楼骑士之书/骑士生平(1)",
+    "10.text_main_11_note_2": "08.主线补充/02.塔楼骑士之书/骑士生平(2)",
+    "11.text_main_11_note_3": "08.主线补充/02.塔楼骑士之书/骑士生平(3)",
+    "12.text_main_11_note_4": "08.主线补充/02.塔楼骑士之书/骑士生平(4)",
+    "13.text_main_11_note_5": "08.主线补充/02.塔楼骑士之书/骑士生平(5)",
+    "14.text_main_11_note_6": "08.主线补充/02.塔楼骑士之书/骑士生平(6)",
+    "15.text_main_11_note_7": "08.主线补充/02.塔楼骑士之书/骑士生平(7)",
+    "16.text_main_11_note_8": "08.主线补充/02.塔楼骑士之书/骑士生平(8)",
+    "17.text_main_11_note_9": "08.主线补充/02.塔楼骑士之书/骑士生平(9)",
+    "18.text_main_12_note_1": "08.主线补充/03.清理人的收藏/藏品记录(1)",
+    "19.text_main_12_note_2": "08.主线补充/03.清理人的收藏/藏品记录(2)",
+    "20.text_main_12_note_3": "08.主线补充/03.清理人的收藏/藏品记录(3)",
+    "21.text_main_12_note_4": "08.主线补充/03.清理人的收藏/藏品记录(4)",
+    "22.text_main_12_note_5": "08.主线补充/03.清理人的收藏/藏品记录(5)",
+    "23.text_main_12_note_6": "08.主线补充/03.清理人的收藏/藏品记录(6)",
+    "24.text_main_12_note_7": "08.主线补充/03.清理人的收藏/藏品记录(7)",
+    "25.text_main_12_note_8": "08.主线补充/03.清理人的收藏/藏品记录(8)",
+    "26.text_main_12_note_9": "08.主线补充/03.清理人的收藏/藏品记录(9)",
+    "27.text_main_13_note_1": "08.主线补充/04.温德米尔的快乐之家/明信片内容(1)",
+    "28.text_main_13_note_2": "08.主线补充/04.温德米尔的快乐之家/明信片内容(2)",
+    "29.text_main_13_note_3": "08.主线补充/04.温德米尔的快乐之家/明信片内容(3)",
+    "30.text_main_13_note_4": "08.主线补充/04.温德米尔的快乐之家/明信片内容(4)",
+    "31.text_main_13_note_5": "08.主线补充/04.温德米尔的快乐之家/明信片内容(5)",
+    "32.text_main_13_note_6": "08.主线补充/04.温德米尔的快乐之家/明信片内容(6)",
+    "33.text_main_13_note_7": "08.主线补充/04.温德米尔的快乐之家/明信片内容(7)",
+    "34.text_main_13_note_8": "08.主线补充/04.温德米尔的快乐之家/明信片内容(8)",
+    "35.text_main_13_note_9": "08.主线补充/04.温德米尔的快乐之家/明信片内容(9)",
 }
+
+
+# Mapping: zone_id → (chapter_subdir_name, materials_filename) for obt/record supplementary materials.
+# These texts come from zone_table.json's zoneRecordGroupedData (TOUGH rewards' textDesc).
+RECORD_MATERIALS = {
+    "main_10": ("01.未署名的笔记本", "零散剪贴"),
+    "main_11": ("02.塔楼骑士之书", "实物资料"),
+    "main_12": ("03.清理人的收藏", "藏品来源"),
+    "main_13": ("04.温德米尔的快乐之家", "其后的记录"),
+}
+
+
+def _write_record_materials(story_dir: Path, base_cov_dir: Path) -> int:
+    """Write supplementary 实物资料 files for obt/record main chapters.
+
+    Each chapter's notes carry short ``textDesc`` blurbs on their TOUGH-difficulty
+    reward entries in zone_table.json. These are aggregated into one file per
+    chapter (e.g. ``08.主线补充/01.未署名的笔记本/零散剪贴.txt``).
+    """
+    zone_path = story_dir.parent / "excel" / "zone_table.json"
+    if not zone_path.exists():
+        return 0
+    try:
+        zone_tbl = json.loads(zone_path.read_text("utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return 0
+    grouped = zone_tbl.get("zoneRecordGroupedData") or {}
+
+    written = 0
+    for zone_id, (chapter_dir_name, materials_name) in RECORD_MATERIALS.items():
+        zdata = grouped.get(zone_id)
+        if not isinstance(zdata, dict):
+            continue
+        records = zdata.get("records") or []
+        if not isinstance(records, list) or not records:
+            continue
+
+        # Each note contributes at most one non-empty textDesc (typically on the
+        # TOUGH reward entry); collect those that exist.
+        descs: list[str] = []
+        for rec in records:
+            if not isinstance(rec, dict):
+                continue
+            for r in rec.get("rewards") or []:
+                if not isinstance(r, dict):
+                    continue
+                td = (r.get("textDesc") or "").strip()
+                if td:
+                    descs.append(td)
+                    break
+
+        if not descs:
+            continue
+
+        chapter_dir = base_cov_dir / chapter_dir_name
+        chapter_dir.mkdir(parents=True, exist_ok=True)
+        parts = [f"\r\n\r\n{materials_name}({i})\r\n\r\n{td}\r\n"
+                 for i, td in enumerate(descs, 1)]
+        content = crlf("".join(parts))
+        (chapter_dir / f"{materials_name}.txt").write_text(content, "utf-8", newline="")
+        written += 1
+    return written
 
 
 def _load_challenge_des(story_dir: Path) -> dict[tuple[str, int], str]:
@@ -593,11 +691,7 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
                 else:
                     file_cov_dir = cov_dir
             else:
-                # Preserve obt/record files (主线特殊)
-                if subdir == "record":
-                    file_cov_dir = cov_dir / "其他"
-                else:
-                    continue
+                continue
             file_cov_dir.mkdir(parents=True, exist_ok=True)
             content = fpath.read_text("utf-8", errors="replace")
             dialog = parse_dialog(content)
@@ -645,6 +739,10 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
             col_name = dir_name
             collect_text = crlf("\r\n".join(collect_lines) + "\r\n")
             (col_dir / f"{safe_name(col_name)}.txt").write_text(collect_text, "utf-8", newline="")
+
+        # Special: write supplementary 实物资料 files for obt/record chapters
+        if subdir == "record":
+            special_count += _write_record_materials(story_dir, cov_dir)
 
     # Remove empty fallback directories (also for sandboxperm)
     _fallback_names = ["其他", "其他对话", "月度记录", "挑战", "编录"]
