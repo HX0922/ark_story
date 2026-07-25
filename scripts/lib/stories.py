@@ -146,8 +146,8 @@ def extract_stories(data_dir: Path, output_dir: Path) -> None:
                 pass
             else:
                 col_name = ch_name
-            collect_text = crlf("\r\n".join(collect_lines) + "\r\n")
-            (col_dir / f"{safe_name(col_name)}.txt").write_text(collect_text, "utf-8", newline="")
+                collect_text = crlf("\r\n".join(collect_lines) + "\r\n")
+                (col_dir / f"{safe_name(col_name)}.txt").write_text(collect_text, "utf-8", newline="")
 
     # Summary
     total = sum(len(s) for s in chapter_scenes.values())
