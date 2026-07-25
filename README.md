@@ -1,12 +1,13 @@
 # ark_story — 明日方舟剧情文本提取
 
-从 Arknights 游戏解包数据中提取全部剧情文本，按「剧情一览」结构输出为 .txt 文件，并生成按章节合并的「合集版」。
-感谢[彼方飞雪](https://www.bilibili.com/opus/916078805851832369)的前期整理以及格式参考。
-感谢所有提供ArknightsGameResource的项目。
+- 从 Arknights 游戏数据中提取全部剧情文本。
+- 按「剧情一览」结构输出为 .txt 文件，并生成按章节合并的「合集版」。
+- 感谢[彼方飞雪](https://www.bilibili.com/opus/916078805851832369)的前期整理以及格式参考。
+- 感谢所有提供ArknightsGameResource的项目。
 
 ## 上游数据来源
 
-需要 Arknights 游戏解包数据，如：[ArknightsGameResource](https://github.com/yuanyan3060/ArknightsGameResource)
+需要 Arknights 游戏数据，如：[ArknightsGameResource](https://github.com/yuanyan3060/ArknightsGameResource)
 
 ```
 gamedata/
