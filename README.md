@@ -1,97 +1,84 @@
-# Arknights Story Extraction
+# ark_story — 明日方舟剧情文本提取
 
-从 ArknightsGameData 提取全部剧情文本，生成三种格式的阅读友好输出。
+从 Arknights 游戏解包数据中提取全部剧情文本，按「剧情一览」结构输出为可阅读的 .txt 文件，并生成按章节合并的「合集版」。
 
-## 使用
+## 上游数据来源
 
-```bash
-python extract_story.py --data /path/to/gamedata --output /path/to/output
+需要 Arknights 游戏解包数据（如 [ArknightsGameData](https://github.com/yuanyan3060/ArknightsGameData) 或本地解包）：
+
 ```
-
-数据目录需包含 `excel/` 和 `story/` 子目录（即解包后的 ArknightsGameData 根目录）。
+gamedata/
+├── excel/                          # 元数据 JSON
+│   ├── story_review_table.json     # 场景名称/排序/路径
+│   ├── zone_table.json             # 章节名称 + 主线补充实物文本
+│   ├── roguelike_topic_table.json  # 集成战略挑战描述/月度小队名称
+│   ├── handbook_info_table.json    # 干员档案
+│   └── battle_equip_table.json     # 模组文本
+├── character_table.json            # 干员名称
+├── charword_table.json             # 干员语音
+└── story/                          # 剧情文本 DSL
+    ├── obt/                        # 主线/集成战略/生息演算/危机合约
+    └── activities/                 # 支线/故事集/愚人节
+```
 
 ## 输出结构
 
 ```
 output/
-├── 剧情一览/              # 逐场景独立文件
-│   ├── 主线/              #   00-17 章，按章节子目录
-│   ├── 支线/              #   01-52，编号前缀
-│   ├── 故事集/            #   01-21，编号前缀
-│   ├── 特殊/              #   危机合约、集成战略、生息演算
-│   ├── 干员密录/          #   角色名_故事名.txt（扁平）
-│   └── 干员档案/          #   433 名干员完整档案（扁平）
-└── 合集版/                # 每章/每干员一个文件
-    ├── 主线/ 支线/ 故事集/ 特殊/
-    └── 干员/              #   档案 + 密录合并
+├── 剧情一览/
+│   ├── 主线/           # 18 章
+│   ├── 支线/           # 52 章
+│   ├── 故事集/         # 21 章
+│   ├── 干员密录/       # 377 密录
+│   ├── 特殊/
+│   │   ├── 00.四月辑录/
+│   │   ├── 01.危机合约/
+│   │   ├── 02.荷谟伊智境/
+│   │   ├── 03.多维合作/  04.保全派驻/  05.卫戍协议/
+│   │   ├── 06.集成战略/  (7 季 + 编录/月度记录/挑战)
+│   │   ├── 07.生息演算/  (2 季)
+│   │   └── 08.主线补充/  (4 章笔记+实物资料)
+│   └── 干员档案/       # 433 干员
+└── 合集版/              # 按章节合并
 ```
-
-## 上游数据依赖
-
-| 输出板块 | 上游文件 | 关键字段 |
-|---------|---------|---------|
-| 场景索引 | `excel/story_review_table.json` | storyName, storyTxt, entryType, actType |
-| 章节名 | `excel/zone_table.json` | zoneNameTitleCurrent, zoneNameSecond |
-| 1.人员档案 | `excel/handbook_info_table.json` | storyTextAudio, patchIdList |
-| 2.相关道具 | `excel/character_table.json` | itemUsage, itemDesc |
-| 3.模组故事 | `excel/uniequip_table.json` → equipDict | uniEquipName, uniEquipDesc |
-| 5.干员语音 | `excel/charword_table.json` → charWords | charId, voiceTitle, voiceText (CN) |
-| 剧情对话 | `story/obt/main/*.txt`, `story/activities/**/*.txt` | DSL 格式 |
-| 特殊内容 | `story/obt/rogue/`, `roguelike/`, `rune/`, `sandboxperm/` | 不在 review_table |
-| 活动隐藏场景 | `story/activities/*/hidden_st*.txt` | HEADER 标签提取标题 |
-
-## 分类规则
-
-| entryType / actType | 分类 |
-|--------------------|------|
-| MAINLINE / MAIN_STORY | 主线 |
-| ACTIVITY / ACTIVITY_STORY | 支线（01-52 编号） |
-| MINI_ACTIVITY / MINI_STORY | 故事集（01-21 编号） |
-| NONE/NONE + story_*_set_* | 干员密录 |
-| obt/rogue/roguelike/rune/sandboxperm | 特殊 |
-
-## 特判处理
-
-### 阿米娅异格
-
-- 档案拆自 `stories[].patchIdList`：`char_1001_amiya2`（近卫）、`char_1037_amiya3`（医疗）
-- 职业硬编码映射（不在 character_table 中）
-- 语音按标题变体拆分（36 标题 × 3 变体 → 术师/近卫/医疗）
-
-### 主线第 15-17 章
-
-`zone_table.zones` 仅含 main_0~14，ch15-17 从 `story_review_table` 的 MAINLINE 条目补充。
-
-### 特殊内容场景名
-
-集成战略、危机合约、生息演算的结局场景通过内容相似度匹配 sample 中的命名（31 条硬编码映射）。
-
-### 活动隐藏场景
-
-`activities/*/hidden_st*.txt` 不在 review_table 中，以 `NN.SP_标题` 格式追加到对应支线章节末尾。
-
-### 同名关卡去重
-
-同一章节内同名场景自动追加 (上)/(下) 后缀。
 
 ## 对话解析
 
-Upstream DSL → Output format:
+剧情文本 DSL 中的指令处理：
 
+| DSL 格式 | 输出 |
+|---------|------|
+| `[name="speaker"] text` | `"speaker": text` |
+| `[Dialog(head="char_id")] text` | `"char_id": text` |
+| `[Decision(options="A;B", values="1;2")]` | 选项/分支结构 |
+| `[Blocker(block=true, fadetime≥0.5)]` | (灰幕) |
+| `[Title]` / `[Div]` | 跳过 |
+
+## 特殊处理
+
+- **集成战略**：7 季内容从 `obt/roguelike/ro1~ro6` 和 `obt/rogue/` 提取，按季节分目录，含关卡剧情、编录（刻时碑林/边缘历史集等）、阅读记录（月度小队/追忆映射等）、挑战（迷途所见）
+- **挑战描述**：从 `roguelike_topic_table.json` 注入每个挑战文件首行
+- **月度小队名称**：从 `roguelike_topic_table.json` 的 `monthSquad.teamName` 读取
+- **愚人节/荷谟伊/危机合约**：活动目录不在 `story_review_table` 中，单独映射
+- **主线补充**：笔记文本来自 `obt/record/`，实物文本来自 `zone_table.json`
+- **生息演算**：战斗指引（`tr_*`、`dialog_*`）不提取
+- **排序**：「合集版」由 `scripts/collect.py` 从「剧情一览」目录结构打包生成，秩序由目录结构保证
+
+## 使用方法
+
+```bash
+# 默认路径（见 config.py）
+python extract_story.py
+
+# 指定路径
+python extract_story.py --data /path/to/gamedata --output /path/to/output
+
+# 仅生成合集版（已有剧情一览时）
+python scripts/collect.py --overview output/剧情一览 --output output/合集版
 ```
-[name="speaker"] text    →  "speaker": text
-[Decision(options="...")]  →  选项：分支N：
-[Blocker(block=true, fadetime≥0.5)] → (灰幕)
-其余舞台指令跳过
-```
 
-## 依赖
-
-- Python 3.11+，纯标准库（零 pip 依赖）
-- 可选：`pypinyin`（非必需，已扁平化目录结构）
+路径默认值在 `config.py` 中配置。
 
 ## 许可
 
-MIT License
-
-本脚本仅提取和格式化上游游戏数据。输出文本版权归 Hypergryph / 鹰角网络所有。
+MIT

@@ -6,6 +6,8 @@ import argparse
 import os
 from pathlib import Path
 
+from config import OUTPUT_DIR
+
 
 def _crlf(text: str) -> str:
     return text.replace("\r\n", "\n").replace("\n", "\r\n")
@@ -104,9 +106,11 @@ def _collect_special(overview_dir: Path, collected_dir: Path) -> None:
 
 def main():
     parser = argparse.ArgumentParser(description="Build 合集版 from 剧情一览 output")
-    parser.add_argument("--overview", default="output/剧情一览",
+    parser.add_argument("--overview", type=Path,
+                        default=OUTPUT_DIR / "剧情一览",
                         help="Path to 剧情一览 directory")
-    parser.add_argument("--output", default="output/合集版",
+    parser.add_argument("--output", type=Path,
+                        default=OUTPUT_DIR / "合集版",
                         help="Output directory for 合集版")
     args = parser.parse_args()
 
