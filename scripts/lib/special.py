@@ -216,11 +216,14 @@ def extract_activity_extras(story_dir: Path, overview_dir: Path, collected_dir: 
             (cov_dir / f"{safe_name(safe_title)}.txt").write_text(scene_text, 'utf-8', newline='')
 
             # Append to collected edition
-            collect_path = col_dir / f"{safe_name(ch_name)}.txt"
-            if collect_path.exists():
-                existing_text = collect_path.read_text('utf-8', errors='replace')
+            act_col_path = col_dir / f"{safe_name(ch_name)}.txt"
+            if act_col_path.exists():
+                existing_text = act_col_path.read_text("utf-8", errors="replace")
                 append_text = f"\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n"
-                collect_path.write_text(existing_text.rstrip('\r\n') + append_text, 'utf-8', newline='')
+                act_col_path.write_text(existing_text.rstrip("\r\n") + append_text, "utf-8", newline="")
+            else:
+                collect_text = crlf(f"《{ch_name}》\r\n\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
+                act_col_path.write_text(collect_text, "utf-8", newline="")
 
             total_extra += 1
 
@@ -662,10 +665,19 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
 
         cov_dir = overview_dir / "特殊" / dir_name
         col_dir = collected_dir / "特殊"
+        col_path = col_dir / f"{safe_name(dir_name)}.txt"
         cov_dir.mkdir(parents=True, exist_ok=True)
         col_dir.mkdir(parents=True, exist_ok=True)
 
-        collect_lines: list[str] = []
+        def _append_collected(title: str, dl: list[str]) -> None:
+            if col_path.exists():
+                existing = col_path.read_text("utf-8", errors="replace")
+                append_text = f"\r\n{title}\r\n\r\n" + "\r\n".join(dl) + "\r\n"
+                col_path.write_text(existing.rstrip("\r\n") + append_text, "utf-8", newline="")
+            else:
+                content = crlf(f"《{dir_name}》\r\n\r\n{title}\r\n\r\n" + "\r\n".join(dl) + "\r\n")
+                col_path.write_text(content, "utf-8", newline="")
+
         for idx, fpath in enumerate(txt_files, 1):
             rel = fpath.relative_to(src)
             scene_name = rel.stem
@@ -725,20 +737,9 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
                     alt_text = crlf(f"\r\n\r\n{alt_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
                     (alt_cov_dir / f"{safe_name(alt_title)}.txt").write_text(alt_text, "utf-8", newline="")
                     special_count += 1
-                    collect_lines.append(alt_title)
-                    collect_lines.append("")
-                    collect_lines.extend(dialog)
-                    collect_lines.append("")
-            collect_lines.append(safe_title)
-            collect_lines.append("")
-            collect_lines.extend(dialog)
-            collect_lines.append("")
+                    _append_collected(alt_title, dialog)
+            _append_collected(safe_title, dialog)
             special_count += 1
-
-        if collect_lines:
-            col_name = dir_name
-            collect_text = crlf("\r\n".join(collect_lines) + "\r\n")
-            (col_dir / f"{safe_name(col_name)}.txt").write_text(collect_text, "utf-8", newline="")
 
         # Special: write supplementary 实物资料 files for obt/record chapters
         if subdir == "record":
