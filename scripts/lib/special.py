@@ -215,14 +215,29 @@ def extract_activity_extras(story_dir: Path, overview_dir: Path, collected_dir: 
             cov_dir.mkdir(parents=True, exist_ok=True)
             (cov_dir / f"{safe_name(safe_title)}.txt").write_text(scene_text, 'utf-8', newline='')
 
-            # Append to collected edition
-            act_col_path = col_dir / f"{safe_name(ch_name)}.txt"
+            # Append to collected edition.
+            # For multi-level ch_name like "00.四月辑录/01.断罪者的挑战状" →
+            # merge into a single top-level file "00.四月辑录.txt".
+            # For seasons under "06.集成战略/NN.季节" → use per-season file
+            # "06.集成战略_季节.txt" to match the obt/rogue split.
+            if "/" in ch_name:
+                top, sub = ch_name.split("/", 1)
+                if top == "06.集成战略" and sub:
+                    season = sub
+                    if "." in season:
+                        season = season.split(".", 1)[1]
+                    col_name = f"{top}_{season}"
+                else:
+                    col_name = top
+            else:
+                col_name = ch_name
+            act_col_path = col_dir / f"{safe_name(col_name)}.txt"
             if act_col_path.exists():
                 existing_text = act_col_path.read_text("utf-8", errors="replace")
                 append_text = f"\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n"
                 act_col_path.write_text(existing_text.rstrip("\r\n") + append_text, "utf-8", newline="")
             else:
-                collect_text = crlf(f"《{ch_name}》\r\n\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
+                collect_text = crlf(f"《{col_name}》\r\n\r\n{safe_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
                 act_col_path.write_text(collect_text, "utf-8", newline="")
 
             total_extra += 1
@@ -668,15 +683,29 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
         col_path = col_dir / f"{safe_name(dir_name)}.txt"
         cov_dir.mkdir(parents=True, exist_ok=True)
         col_dir.mkdir(parents=True, exist_ok=True)
+        is_roguelike = subdir in ("rogue", "roguelike")
 
-        def _append_collected(title: str, dl: list[str]) -> None:
-            if col_path.exists():
-                existing = col_path.read_text("utf-8", errors="replace")
+        def _append_collected(title: str, dl: list[str], mapped_value: str | None = None) -> None:
+            # Determine which collected file to write to
+            cur_col_path = col_path
+            col_title = dir_name
+            if is_roguelike and mapped_value and "/" in mapped_value:
+                parts = mapped_value.split("/")
+                # parts = ["06.集成战略", "01.傀影与猩红孤钻", ...]
+                if len(parts) >= 2 and parts[1]:
+                    season = parts[1]
+                    # Remove NN. prefix from season folder name
+                    if "." in season:
+                        season = season.split(".", 1)[1]
+                    cur_col_path = col_dir / f"{parts[0]}_{safe_name(season)}.txt"
+                    col_title = f"{parts[0]}_{season}"
+            if cur_col_path.exists():
+                existing = cur_col_path.read_text("utf-8", errors="replace")
                 append_text = f"\r\n{title}\r\n\r\n" + "\r\n".join(dl) + "\r\n"
-                col_path.write_text(existing.rstrip("\r\n") + append_text, "utf-8", newline="")
+                cur_col_path.write_text(existing.rstrip("\r\n") + append_text, "utf-8", newline="")
             else:
-                content = crlf(f"《{dir_name}》\r\n\r\n{title}\r\n\r\n" + "\r\n".join(dl) + "\r\n")
-                col_path.write_text(content, "utf-8", newline="")
+                content = crlf(f"《{col_title}》\r\n\r\n{title}\r\n\r\n" + "\r\n".join(dl) + "\r\n")
+                cur_col_path.write_text(content, "utf-8", newline="")
 
         for idx, fpath in enumerate(txt_files, 1):
             rel = fpath.relative_to(src)
@@ -737,9 +766,17 @@ def extract_special_obt(story_dir: Path, overview_dir: Path, collected_dir: Path
                     alt_text = crlf(f"\r\n\r\n{alt_title}\r\n\r\n" + "\r\n".join(dialog) + "\r\n")
                     (alt_cov_dir / f"{safe_name(alt_title)}.txt").write_text(alt_text, "utf-8", newline="")
                     special_count += 1
-                    _append_collected(alt_title, dialog)
-            _append_collected(safe_title, dialog)
+                    _append_collected(alt_title, dialog, alt_mapped)
+            _append_collected(safe_title, dialog, mapped)
             special_count += 1
+
+        # Roguelike seasons use per-season collected files; remove any
+        # leftover big combined file (e.g., 06.集成战略.txt) if it exists.
+        if is_roguelike and col_path.exists():
+            try:
+                col_path.unlink()
+            except OSError:
+                pass
 
         # Special: write supplementary 实物资料 files for obt/record chapters
         if subdir == "record":
