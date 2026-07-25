@@ -63,6 +63,20 @@ python scripts/collect.py --overview output/剧情一览 --output output/合集�
 
 路径默认值在 `config.py` 中配置。
 
+## 脚本说明
+
+| 脚本 | 作用 |
+|------|------|
+| `extract_story.py` | 入口，协调完整提取流程（剧情 + 干员档案 + 合集版） |
+| `scripts/parser.py` | 剧情 DSL 解析器（`[name]`/`[Dialog]`/`[Decision]`/`[Blocker]`） |
+| `scripts/chapters.py` | 章节元数据加载（story_review_table / zone_table） |
+| `scripts/stories.py` | 主线/支线/故事集/干员密录提取 |
+| `scripts/special.py` | 特殊内容提取（集成战略/生息演算/愚人节/危机合约等） + 映射表 |
+| `scripts/archives.py` | 干员档案提取（档案/合同/模组/密录/语音） |
+| `scripts/collect.py` | 合集版生成，从剧情一览目录结构打包 |
+| `scripts/dist.py` | 打包剧情一览和合集版为 zip 分发 |
+| `config.py` | 数据目录和输出目录的默认路径配置 |
+
 ## 许可
 
 本项目代码基于 [AGPL-3.0](LICENSE) 许可发布。
