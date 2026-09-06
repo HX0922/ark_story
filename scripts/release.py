@@ -43,7 +43,7 @@ def publish(gh: str, tag: str, zips: list[Path]) -> None:
     else:
         print(f"创建 Release {tag}…")
         subprocess.run([gh, "release", "create", tag, *[str(z) for z in zips],
-                        "--title", f"剧情文本 {tag}",
+                        "--title", f"{datetime.now():%Y-%m-%d}",
                         "--notes", notes], check=True)
 
 
