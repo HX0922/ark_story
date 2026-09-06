@@ -1,5 +1,10 @@
-# Generated output (tracked — this IS the product)
-# output/
+# 产物一律不入库：剧情 zip 通过 GitHub Release 分发（python scripts/release.py），
+# diff 日志与备份只留在本地
+output/
+dist/
+diff/
+bak/
+.last_version
 
 # Python
 __pycache__/
@@ -9,3 +14,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 sample/
+
+# 本地工具目录
+.zcode/

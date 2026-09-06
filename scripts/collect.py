@@ -4,7 +4,11 @@ from __future__ import annotations
 
 import argparse
 import os
+import sys
 from pathlib import Path
+
+# 被 extract_story.py 以子进程调用时 sys.path 不含项目根，手动补上才能 import config
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from config import OUTPUT_DIR
 
