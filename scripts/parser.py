@@ -133,4 +133,6 @@ def find_story_file(story_dir: Path, story_txt: str) -> Path | None:
 
 def safe_name(name: str) -> str:
     """Make a filename-safe string."""
-    return name.replace("/", "_").replace("\\", "_").replace(":", "_")
+    for ch in '/\\:*?"<>|':
+        name = name.replace(ch, "_")
+    return name
