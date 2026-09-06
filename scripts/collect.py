@@ -149,6 +149,16 @@ def main():
             content = f.read_text("utf-8", errors="replace").strip("\r\n")
             (out / f.name).write_text(content, "utf-8", newline="")
 
+    # 干员密录: 扁平目录合并为单文件，条目以「干员_密录名」分隔
+    rec_dir = overview / "干员密录"
+    if rec_dir.exists():
+        rec_files = sorted(rec_dir.glob("*.txt"))
+        if rec_files:
+            lines = ["《干员密录》", ""]
+            for tf in rec_files:
+                lines += [tf.stem, "", tf.read_text("utf-8", errors="replace").strip("\r\n"), ""]
+            (collected / "干员密录.txt").write_text(_crlf("\r\n".join(lines)), "utf-8", newline="")
+
     total = sum(1 for _ in collected.rglob("*.txt"))
     print(f"  合集版: {total} files")
 
