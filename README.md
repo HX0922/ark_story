@@ -68,7 +68,7 @@ python scripts/collect.py --overview output/剧情一览 --output output/合集�
 
 路径默认值在 `config.py` 中配置（默认指向项目同级目录 `ArknightsGameResource/gamedata`，可用 `--data/--output` 覆盖）。
 
-成品 zip 通过 GitHub Releases 分发。游戏数据更新、备份与发布流程等维护事项见 [DEVELOPMENT.md](DEVELOPMENT.md)。
+成品 zip 通过 GitHub Releases 分发。
 
 ## 脚本说明
 

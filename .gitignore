@@ -17,3 +17,6 @@ sample/
 
 # 本地工具目录
 .zcode/
+
+# 本地维护手册（不入库）
+DEVELOPMENT.md
