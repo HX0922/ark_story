@@ -140,24 +140,28 @@ def main():
     # 特殊
     _collect_special(overview, collected)
 
-    # 干员 (from 干员档案)
+    # 干员 (from 干员档案)，并把对应干员的密录追加到同一文件，控制文件总数
     op_dir = overview / "干员档案"
+    rec_dir = overview / "干员密录"
+    rec_by_op: dict[str, list[Path]] = {}
+    if rec_dir.exists():
+        for tf in sorted(rec_dir.glob("*.txt")):
+            rec_by_op.setdefault(tf.stem.split("_", 1)[0], []).append(tf)
     if op_dir.exists():
         out = collected / "干员"
         out.mkdir(parents=True, exist_ok=True)
+        matched: set[str] = set()
         for f in sorted(op_dir.glob("*.txt")):
-            content = f.read_text("utf-8", errors="replace").strip("\r\n")
-            (out / f.name).write_text(content, "utf-8", newline="")
-
-    # 干员密录: 扁平目录合并为单文件，条目以「干员_密录名」分隔
-    rec_dir = overview / "干员密录"
-    if rec_dir.exists():
-        rec_files = sorted(rec_dir.glob("*.txt"))
-        if rec_files:
-            lines = ["《干员密录》", ""]
-            for tf in rec_files:
-                lines += [tf.stem, "", tf.read_text("utf-8", errors="replace").strip("\r\n"), ""]
-            (collected / "干员密录.txt").write_text(_crlf("\r\n".join(lines)), "utf-8", newline="")
+            parts = [f.read_text("utf-8", errors="replace").strip("\r\n")]
+            op_key = f.stem.split("_", 1)[0]
+            for rf in rec_by_op.get(op_key, []):
+                matched.add(op_key)
+                # 密录文件首行自带场景标题，直接拼接
+                parts.append(rf.read_text("utf-8", errors="replace").strip("\r\n"))
+            (out / f.name).write_text(_crlf("\r\n".join(parts)), "utf-8", newline="")
+        orphan = [k for k in rec_by_op if k not in matched]
+        if orphan:
+            print(f"  (warning: 无对应干员档案的密录: {orphan})")
 
     total = sum(1 for _ in collected.rglob("*.txt"))
     print(f"  合集版: {total} files")
