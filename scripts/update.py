@@ -1,9 +1,8 @@
 """Version tracking, backup and diff-log helpers for the update workflow.
 
-工作流：游戏版本更新后用 GamedataUnpackUtils 重新解包 ArknightsGameResource，
-再运行 extract_story.py。数据版本没变时跳过提取；有变化时把上一版 output/
-备份到 bak/（覆盖式，仅保留一版，不入库），重建后把本次剧情文本差异归档到
-diff/ 下的独立日志文件（随仓库上传）。
+工作流：游戏版本更新后重新解包 ArknightsGameResource，再运行 extract_story.py。
+数据版本没变时跳过提取；有变化时把上一版 output/ 备份到 bak/（覆盖式，仅保留
+一版），重建后把本次剧情文本差异归档到 diff/ 下的独立日志文件（仅本地留档）。
 """
 from __future__ import annotations
 

@@ -5,8 +5,8 @@ Usage:
     python extract_story.py [--data DATA_DIR] [--output OUTPUT_DIR] [--force]
 
 数据版本与上次提取一致时跳过重建（--force 可强制）；有变化时先把上一版输出
-备份到 bak/（仅保留一版，不入库），重建完成后把剧情文本差异归档到 diff/ 下的
-日志文件（随仓库上传）。
+备份到 bak/（仅保留一版），重建完成后把剧情文本差异归档到 diff/ 下的日志文件
+（仅本地留档）。维护流程详见 DEVELOPMENT.md。
 """
 from __future__ import annotations
 

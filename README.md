@@ -66,24 +66,9 @@ python extract_story.py --force
 python scripts/collect.py --overview output/剧情一览 --output output/合集版
 ```
 
-路径默认值在 `config.py` 中配置。
+路径默认值在 `config.py` 中配置（默认指向项目同级目录 `ArknightsGameResource/gamedata`，可用 `--data/--output` 覆盖）。
 
-## 增量更新
-
-游戏版本更新后，用 GamedataUnpackUtils 重新解包 `ArknightsGameResource`，再依次运行：
-
-```bash
-python extract_story.py       # 版本检测 + 备份 + 全量重建 + diff 日志
-python scripts/release.py     # 打包 zip 并推送 GitHub Release（--dry-run 只打包不推送）
-```
-
-1. **版本检测**：读取数据源版本（`ArknightsGameResource/version`，退回 `gamedata/excel/data_version.txt`），与上次提取记录（`.last_version`）比对，版本没变则跳过提取，`--force` 可强制重建。
-2. **备份**：版本有变化时，先把当前 `output/` 完整备份到 `bak/`（覆盖式，仅保留一版）。
-3. **diff 日志**：重建完成后，对比备份与新输出的「剧情一览」，把本次新增/修改/移除的剧情（修改含行级差异）归档到 `diff/<日期时间>_<版本号>.md`，累积保留在本地供追溯。
-4. **失败保护**：提取中途失败时版本记录不更新，`bak/` 中保留上一版完整输出，可手动还原。
-5. **发布**：`scripts/release.py` 打包 `overview.zip`（剧情一览）与 `collected.zip`（合集版）到 `dist/`，以数据版本号为 tag 推送 GitHub Release（标题为上传日期 yyyy-mm-dd）；同名 Release 已存在时覆盖上传资产，重复执行安全。需要 gh CLI 已登录。
-
-`output/`、`dist/`、`diff/`、`bak/` 均不入库，成品只通过 GitHub Release 分发。
+成品 zip 通过 GitHub Releases 分发。游戏数据更新、备份与发布流程等维护事项见 [DEVELOPMENT.md](DEVELOPMENT.md)。
 
 ## 脚本说明
 
