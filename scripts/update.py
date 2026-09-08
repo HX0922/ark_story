@@ -16,8 +16,9 @@ STATE_FILE = PROJECT_ROOT / ".last_version"
 
 
 def read_data_version(data_dir: Path) -> str | None:
-    """解包资源树的版本串：优先顶层 version 文件，退回 excel/data_version.txt 首行。"""
+    """解包资源树的版本串：优先数据目录自带 version 文件，退回 excel/data_version.txt 首行。"""
     candidates = [
+        (data_dir / "version", False),
         (data_dir.parent / "version", False),
         (data_dir / "excel" / "data_version.txt", True),
     ]

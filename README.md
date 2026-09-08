@@ -7,10 +7,10 @@
 
 ## 上游数据来源
 
-需要 Arknights 游戏数据，如：[ArknightsGameResource](https://github.com/yuanyan3060/ArknightsGameResource)
+需要 Arknights 游戏数据。默认读取本地解包管线产出 `../ark-unpack/ArknightsGamedata`（含从社区继承的历史剧情数据）；社区数据仓库如：[ArknightsGamedata](https://github.com/ArknightsAssets/ArknightsGamedata)、[ArknightsGameResource](https://github.com/yuanyan3060/ArknightsGameResource)、[ArknightsGameData](https://github.com/Kengxxiao/ArknightsGameData)。
 
 ```
-gamedata/
+ArknightsGamedata/
 ├── excel/                          # 元数据 JSON
 │   ├── story_review_table.json     # 场景名称/排序/路径
 │   ├── zone_table.json             # 章节名称 + 主线补充实物文本
@@ -39,6 +39,7 @@ output/
 │   │   ├── 00.四月辑录/
 │   │   ├── 01.危机合约/
 │   │   ├── 02.荷谟伊智境/
+│   │   ├── 03.多维合作/
 │   │   ├── 04.保全派驻/
 │   │   ├── 05.卫戍协议/
 │   │   ├── 06.集成战略/  (7 季 + 编录/月度小队/挑战)
@@ -66,7 +67,7 @@ python extract_story.py --force
 python scripts/collect.py --overview output/剧情一览 --output output/合集版
 ```
 
-路径默认值在 `config.py` 中配置（默认指向项目同级目录 `ArknightsGameResource/gamedata`，可用 `--data/--output` 覆盖）。
+路径默认值在 `config.py` 中配置（默认指向项目同级目录 `ark-unpack/ArknightsGamedata`，可用 `--data/--output` 覆盖）。
 
 成品 zip 通过 GitHub Releases 分发。
 
