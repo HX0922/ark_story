@@ -7,7 +7,7 @@
 
 ## 上游数据来源
 
-需要 Arknights 游戏数据。默认读取本地解包管线产出 `../ark-unpack/ArknightsGamedata`（含从社区继承的历史剧情数据）；社区数据仓库如：[ArknightsGamedata](https://github.com/ArknightsAssets/ArknightsGamedata)、[ArknightsGameResource](https://github.com/yuanyan3060/ArknightsGameResource)、[ArknightsGameData](https://github.com/Kengxxiao/ArknightsGameData)。
+需要 Arknights 游戏数据。社区数据仓库如：[ArknightsGamedata](https://github.com/ArknightsAssets/ArknightsGamedata)、[ArknightsGameResource](https://github.com/yuanyan3060/ArknightsGameResource)、[ArknightsGameData](https://github.com/Kengxxiao/ArknightsGameData)。
 
 ```
 ArknightsGamedata/
