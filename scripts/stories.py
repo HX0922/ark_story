@@ -67,14 +67,22 @@ def extract_stories(data_dir: Path, output_dir: Path) -> None:
                 char_names: dict[str, str] = {}
                 if char_path.exists():
                     chars_data = json.loads(char_path.read_text("utf-8"))
+                    # 召唤物/陷阱不进 codename 映射：token_10073_morphs_ghost(卡尔顿) 的
+                    # codename 与 char_143_ghost(幽灵鲨) 重名，后者写入会被前者覆盖，
+                    # 导致密录文件名错挂到召唤物上（2026-12-03 实测）
                     for cid, cinfo in chars_data.items():
-                        if isinstance(cinfo, dict):
-                            name = cinfo.get("name", "")
-                            if name and "_" in cid:
-                                # Build codename → display name: char_009_12fce → {12fce: 12F}
-                                parts = cid.split("_")
-                                codename = parts[-1] if len(parts) > 1 else cid
-                                char_names[codename] = name
+                        if not isinstance(cinfo, dict):
+                            continue
+                        if cid.startswith(("token_", "trap_")):
+                            continue
+                        if cinfo.get("profession") in ("TOKEN", "TRAP"):
+                            continue
+                        name = cinfo.get("name", "")
+                        if name and "_" in cid:
+                            # Build codename → display name: char_009_12fce → {12fce: 12F}
+                            parts = cid.split("_")
+                            codename = parts[-1] if len(parts) > 1 else cid
+                            char_names[codename] = name
 
                 for s in ch_scenes:
                     ch_id = s.get("chapter_id", "")
